@@ -21,7 +21,7 @@ npm install readable-from-web
 ## Usage
 
 ```js
-import { readableFromWeb } from 'readable-from-web';
+import { readableFromWeb } from "readable-from-web";
 
 async function example(request, init) {
   const response = await fetch(request, init);

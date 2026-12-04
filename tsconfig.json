@@ -1,9 +1,5 @@
 {
   "extends": "./tsconfig.build.json",
-  "include": [
-    "**/*.ts"
-  ],
-  "exclude": [
-    "**/*.d.ts"
-  ]
+  "include": ["lib/*.ts", "test/*.ts", "vitest.config.ts"],
+  "exclude": ["lib/*.d.ts"]
 }
