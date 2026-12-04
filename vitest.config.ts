@@ -20,7 +20,6 @@ export default defineConfig({
         perFile: true,
         statements: 100,
       },
-      include: ["lib/*.ts"],
     },
     include: ["test/*.test.ts"],
     projects: [
