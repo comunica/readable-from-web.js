@@ -1,15 +1,16 @@
-import { compilerOptions } from "./tsconfig.build.json" with { type: "json" };
 import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";
+import buildConfig from "./tsconfig.build.json" with { type: "json" };
 
 const browsers: ("chromium" | "firefox" | "webkit")[] = ["chromium", "firefox", "webkit"];
 
 export default defineConfig({
   build: {
-    target: compilerOptions.target,
+    target: buildConfig.compilerOptions.target,
   },
   test: {
     coverage: {
+      enabled: true,
       provider: "istanbul",
       thresholds: {
         autoUpdate: true,
@@ -19,7 +20,9 @@ export default defineConfig({
         perFile: true,
         statements: 100,
       },
+      include: ["lib/*.ts"],
     },
+    include: ["test/*.test.ts"],
     projects: [
       ...browsers.map((browser) => ({
         test: {
