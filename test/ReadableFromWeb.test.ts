@@ -64,7 +64,7 @@ describe("readableToWeb", () => {
     expect(instance.push).not.toHaveBeenCalled();
   });
 
-  it("should not push after the reader was closed", () => {
+  it("should not push after the reader was closed", async () => {
     let readResolve!: (value: Readonly<ReadableStreamReadResult<string>>) => void;
     let closeResolve!: () => void;
     const mockReader = {
@@ -86,6 +86,8 @@ describe("readableToWeb", () => {
     expect(instance.push).not.toHaveBeenCalled();
     // Close the reader before the pending read resolves: a late chunk must not be pushed.
     closeResolve();
+    // Let the close callback fire, which seems to happen slower in browsers
+    await new Promise((resolve) => setTimeout(resolve));
     readResolve({ done: false, value: "abc" });
     expect(instance.push).not.toHaveBeenCalled();
   });
