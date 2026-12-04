@@ -1,11 +1,15 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Readable } from "readable-stream";
 import readableToWeb from "readable-stream-node-to-web";
 import streamToString from "stream-to-string";
 import { readableFromWeb } from "../lib/ReadableFromWeb";
 
 describe("readableToWeb", () => {
-  const expectedError = "Expected error";
+  const expectedError = new Error("Expected error");
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
 
   it("should handle conversion", async () => {
     const originalStream = Readable.from("abc");
@@ -19,10 +23,10 @@ describe("readableToWeb", () => {
 
   it("should forward errors from the original stream", async () => {
     const originalStream = Readable.from("abc");
-    vi.spyOn(originalStream, "_read").mockThrow(new Error(expectedError));
+    vi.spyOn(originalStream, "_read").mockThrow(expectedError);
     expect(originalStream._read).not.toHaveBeenCalled();
     await expect(streamToString(readableFromWeb(readableToWeb(originalStream)))).rejects.toThrow(
-      expectedError,
+      expectedError.message,
     );
     expect(originalStream._read).toHaveBeenCalledOnce();
   });
@@ -37,6 +41,35 @@ describe("readableToWeb", () => {
     readableStreamReadable.destroy();
     expect(originalStream.destroy).toHaveBeenCalledExactlyOnceWith();
     expect(readableStreamReadable.destroy).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it("should destroy the original original stream with provided error", async () => {
+    const originalStream = Readable.from("abc");
+    const readableStreamReadable = readableFromWeb(readableToWeb(originalStream));
+    vi.spyOn(originalStream, "destroy");
+    vi.spyOn(readableStreamReadable, "destroy");
+    expect(originalStream.destroy).not.toHaveBeenCalled();
+    expect(readableStreamReadable.destroy).not.toHaveBeenCalled();
+    await expect(streamToString(readableStreamReadable.destroy(expectedError))).rejects.toThrow(
+      expectedError.message,
+    );
+    expect(originalStream.destroy).toHaveBeenCalledExactlyOnceWith();
+    expect(readableStreamReadable.destroy).toHaveBeenCalledExactlyOnceWith(expectedError);
+  });
+
+  it("should destroy the original original stream with provided message", async () => {
+    const expectedMessage = "expected message";
+    const originalStream = Readable.from("abc");
+    const readableStreamReadable = readableFromWeb(readableToWeb(originalStream));
+    vi.spyOn(originalStream, "destroy");
+    vi.spyOn(readableStreamReadable, "destroy");
+    expect(originalStream.destroy).not.toHaveBeenCalled();
+    expect(readableStreamReadable.destroy).not.toHaveBeenCalled();
+    await expect(
+      streamToString(readableStreamReadable.destroy(expectedMessage as any)),
+    ).rejects.toThrow(expectedMessage);
+    expect(originalStream.destroy).toHaveBeenCalledExactlyOnceWith();
+    expect(readableStreamReadable.destroy).toHaveBeenCalledExactlyOnceWith(expectedMessage);
   });
 
   it("should not push after the instance was closed", async () => {
