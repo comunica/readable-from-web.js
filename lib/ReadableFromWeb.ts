@@ -42,8 +42,11 @@ class ReadableFromWeb<T> extends Readable {
   public destroy(error?: Error): this {
     if (!this.readerClosed) {
       this.reader.cancel(error).catch(() => {
-        // Because this logic is synchronous, and the cancel method is not,
-        // the error from cancel itself can never be propagated.
+        // The destroy method is synchronous, and the reader cancel is not,
+        // so the error from the reader's cancellation can never be propagated
+        // to the super.destroy() call. Still, it must be 'handled' to avoid
+        // unhandled errors, which is what this callback does.
+        // The error is thus eaten right here, with no obvious fix available.
       });
     }
     return super.destroy(error);
