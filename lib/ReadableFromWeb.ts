@@ -26,7 +26,7 @@ class ReadableFromWeb<T> extends Readable {
     this.reader
       .read()
       .then((chunk: Readonly<ReadableStreamReadResult<T>>) => {
-        if (!this.closed) {
+        if (!this.destroyed) {
           if (chunk.done) {
             this.push(null);
           } else if (!this.readerClosed) {
