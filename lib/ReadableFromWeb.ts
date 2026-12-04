@@ -14,7 +14,7 @@ class ReadableFromWeb<T> extends Readable {
     this.reader = stream.getReader();
     this.readerClosed = false;
     this.reader.closed
-      .catch((error: unknown) => {
+      .catch((error: any) => {
         this.destroy(error);
       })
       .finally(() => {
@@ -26,31 +26,27 @@ class ReadableFromWeb<T> extends Readable {
     this.reader
       .read()
       .then((chunk: Readonly<ReadableStreamReadResult<T>>) => {
-        if (chunk.done) {
-          this.push(null);
-        } else {
-          this.push(chunk.value);
+        if (!this.closed) {
+          if (chunk.done) {
+            this.push(null);
+          } else if (!this.readerClosed) {
+            this.push(chunk.value);
+          }
         }
       })
-      .catch((error: unknown) => {
+      .catch((error: any) => {
         this.destroy(error);
       });
   }
 
-  public destroy(error: unknown): this {
-    let finalError: unknown = error;
+  public destroy(error?: Error): this {
     if (!this.readerClosed) {
-      this.reader
-        .cancel(error)
-        .then()
-        .catch((cancelError: unknown) => {
-          finalError = cancelError;
-        });
+      this.reader.cancel(error).catch(() => {
+        // Because this logic is synchronous, and the cancel method is not,
+        // the error from cancel itself can never be propagated.
+      });
     }
-    if (finalError instanceof Error) {
-      return super.destroy(finalError);
-    }
-    return super.destroy();
+    return super.destroy(error);
   }
 }
 
