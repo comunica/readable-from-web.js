@@ -5,8 +5,7 @@
 [![Version](https://badge.fury.io/js/readable-from-web.svg)](https://www.npmjs.com/package/readable-from-web)
 
 > [!CAUTION]
-> This package is not needed anymore, and should not be installed or used.
-> Use `Readable.from(whatwgStream)` directly, from `readable-stream`.
+> This package is not needed anymore. Use `Readable.from` of `readable-stream`, instead.
 > Remove this package when updating your project dependencies the next time.
 
 An experimental converter from [WHATWG `ReadableStream`](https://streams.spec.whatwg.org/#rs-class)
