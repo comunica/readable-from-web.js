@@ -1,29 +1,13 @@
 {
   "name": "Node.js & TypeScript",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:dev-24",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:dev-26",
+  "onCreateCommand": "npm install --force --global corepack",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "dbaeumer.vscode-eslint",
-        "github.vscode-github-actions"
-      ],
+      "extensions": ["editorconfig.editorconfig", "github.vscode-github-actions", "oxc.oxc-vscode"],
       "settings": {
-        "editor.formatOnSave": true,
-        "eslint.format.enable": true,
-        "eslint.validate": [
-          "javascript",
-          "json",
-          "typescript"
-        ],
-        "[javascript]": {
-          "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-        },
-        "[json]": {
-          "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-        },
-        "[typescript]": {
-          "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-        }
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true
       }
     }
   }
