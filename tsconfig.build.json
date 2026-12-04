@@ -1,10 +1,7 @@
 {
   "compilerOptions": {
     "target": "es2023",
-    "lib": [
-      "ES2023",
-      "DOM"
-    ],
+    "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "strict": true,
     "declaration": true,
@@ -13,10 +10,6 @@
     "removeComments": true,
     "resolveJsonModule": true
   },
-  "include": [
-    "./lib/*.ts"
-  ],
-  "exclude": [
-    "./lib/*.d.ts"
-  ]
+  "include": ["./lib/*.ts"],
+  "exclude": ["./lib/*.d.ts"]
 }
