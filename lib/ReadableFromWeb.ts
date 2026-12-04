@@ -1,4 +1,4 @@
-import { Readable, type ReadableOptions } from 'readable-stream';
+import { Readable, type ReadableOptions } from "readable-stream";
 
 /**
  * Wrapper for ReadableStream that converts it into a readable-stream Readable.
@@ -13,20 +13,22 @@ class ReadableFromWeb<T> extends Readable {
     super(options);
     this.reader = stream.getReader();
     this.readerClosed = false;
-    this.reader.closed.catch((error: unknown) => {
-      this.destroy(error);
-    }).finally(() => {
-      this.readerClosed = true;
-    });
+    this.reader.closed
+      .catch((error: unknown) => {
+        this.destroy(error);
+      })
+      .finally(() => {
+        this.readerClosed = true;
+      });
   }
 
   public _read(): void {
-    this.reader.read()
+    this.reader
+      .read()
       .then((chunk: Readonly<ReadableStreamReadResult<T>>) => {
         if (chunk.done) {
           this.push(null);
-        }
-        else {
+        } else {
           this.push(chunk.value);
         }
       })
@@ -38,9 +40,12 @@ class ReadableFromWeb<T> extends Readable {
   public destroy(error: unknown): this {
     let finalError: unknown = error;
     if (!this.readerClosed) {
-      this.reader.cancel(error).then().catch((cancelError: unknown) => {
-        finalError = cancelError;
-      });
+      this.reader
+        .cancel(error)
+        .then()
+        .catch((cancelError: unknown) => {
+          finalError = cancelError;
+        });
     }
     if (finalError instanceof Error) {
       return super.destroy(finalError);
@@ -51,7 +56,7 @@ class ReadableFromWeb<T> extends Readable {
 
 const readableFromWeb = <T>(
   stream: Readonly<ReadableStream<T>>,
-  options?: Readonly<ReadableOptions>
+  options?: Readonly<ReadableOptions>,
 ): Readable => new ReadableFromWeb<T>(stream, options);
 
 export { ReadableFromWeb, readableFromWeb };
