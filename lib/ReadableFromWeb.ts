@@ -14,7 +14,7 @@ class ReadableFromWeb<T> extends Readable {
     this.reader = stream.getReader();
     this.readerClosed = false;
     this.reader.closed
-      .catch((error: any) => {
+      .catch((error?: Error) => {
         this.destroy(error);
       })
       .finally(() => {
@@ -34,7 +34,7 @@ class ReadableFromWeb<T> extends Readable {
           }
         }
       })
-      .catch((error: any) => {
+      .catch((error?: Error) => {
         this.destroy(error);
       });
   }
