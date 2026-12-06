@@ -4,10 +4,6 @@
 [![Coverage](https://coveralls.io/repos/github/comunica/readable-from-web.js/badge.svg?branch=main)](https://coveralls.io/github/comunica/readable-from-web.js?branch=main)
 [![Version](https://badge.fury.io/js/readable-from-web.svg)](https://www.npmjs.com/package/readable-from-web)
 
-> [!CAUTION]
-> This package is not needed anymore. Use `Readable.from` of `readable-stream`, instead.
-> Remove this package when updating your project dependencies the next time.
-
 An experimental converter from [WHATWG `ReadableStream`](https://streams.spec.whatwg.org/#rs-class)
 to [`readable-stream`](https://github.com/nodejs/readable-stream) `Readable`,
 loosely following the functionality of Node's own [implementation](https://github.com/nodejs/node/blob/0b676736a0e9ab4939c195a516aa7e82fcd839aa/lib/internal/webstreams/adapters.js#L512)
